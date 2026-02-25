@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Garl Holck Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0f1f3d; color: #f8f4ee; font-family: 'Montserrat', sans-serif; }
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+  background: linear-gradient(170deg, #0a1628 0%, #0f1f3d 50%, #1a2d52 100%);
+}
+
+.years { font-size: 11px; letter-spacing: 6px; color: #c9a84c; text-transform: uppercase; margin-bottom: 24px; }
+.name { font-family: 'Cormorant Garamond', serif; font-size: clamp(52px, 12vw, 100px); font-weight: 300; color: #fdfaf5; line-height: 1; }
+.name span { color: #c9a84c; font-style: italic; }
+.foundation { font-size: 12px; letter-spacing: 8px; text-transform: uppercase; color: rgba(248,244,238,0.5); margin-top: 12px; }
+.divider { width: 50px; height: 1px; background: #c9a84c; margin: 40px auto; }
+.quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(18px, 4vw, 30px); font-style: italic; font-weight: 300; max-width: 600px; line-height: 1.6; }
+.quote strong { color: #c9a84c; font-weight: 400; }
+.sub { font-size: 12px; letter-spacing: 2px; color: #c9a84c; margin-top: 20px; max-width: 500px; line-height: 1.8; }
+
+.story { background: #f8f4ee; color: #0f1f3d; padding: 80px 24px; }
+.story-inner { max-width: 800px; margin: 0 auto; }
+.label { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: #c9a84c; margin-bottom: 20px; }
+.heading { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 6vw, 60px); font-weight: 300; line-height: 1.1; margin-bottom: 36px; }
+.heading em { font-style: italic; color: #1b3a6b; }
+.body-text { font-size: 15px; font-weight: 300; line-height: 1.9; color: rgba(15,31,61,0.75); margin-bottom: 20px; }
+.pull { border-left: 3px solid #c9a84c; padding: 20px 32px; margin: 40px 0; background: rgba(201,168,76,0.06); }
+.pull p { font-family: 'Cormorant Garamond', serif; font-size: clamp(22px, 4vw, 32px); font-style: italic; color: #1b3a6b; line-height: 1.4; }
+
+.dark { background: #0f1f3d; padding: 80px 24px; }
+.dark-inner { max-width: 800px; margin: 0 auto; }
+.dark .heading { color: #fdfaf5; }
+.dark .heading em { color: #c9a84c; }
+.dark .body-text { color: rgba(248,244,238,0.75); }
+
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2px; margin-top: 48px; background: rgba(201,168,76,0.1); }
+.pillar { background: #0f1f3d; padding: 40px 28px; border-top: 3px solid transparent; }
+.pillar:hover { border-top-color: #c9a84c; }
+.p-num { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 300; color: rgba(201,168,76,0.2); line-height: 1; margin-bottom: 12px; }
+.p-title { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #c9a84c; margin-bottom: 12px; }
+.p-body { font-size: 13px; font-weight: 300; line-height: 1.8; color: rgba(248,244,238,0.65); }
+
+.rights { background: #0a1628; padding: 80px 24px; }
+.rights-inner { max-width: 800px; margin: 0 auto; }
+.rights .heading { color: #fdfaf5; }
+.rights .heading em { color: #c9a84c; }
+.rights .body-text { color: rgba(248,244,238,0.7); }
+.right-item { display: flex; gap: 20px; padding: 24px; border: 1px solid rgba(201,168,76,0.15); margin-top: 16px; }
+.check { flex-shrink: 0; width: 28px; height: 28px; border: 1px solid #c9a84c; display: flex; align-items: center; justify-content: center; color: #c9a84c; font-size: 14px; }
+.right-title { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #f8f4ee; margin-bottom: 8px; }
+.right-body { font-size: 13px; font-weight: 300; line-height: 1.7; color: rgba(248,244,238,0.65); }
+
+.cta { background: linear-gradient(135deg, #0a1628, #1b3a6b); padding: 100px 24px; text-align: center; }
+.cta-inner { max-width: 680px; margin: 0 auto; }
+.cta h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 7vw, 72px); font-weight: 300; color: #fdfaf5; margin-bottom: 24px; }
+.cta h2 em { color: #c9a84c; font-style: italic; }
+.cta p { font-size: 15px; font-weight: 300; line-height: 1.8; color: rgba(248,244,238,0.7); margin-bottom: 48px; }
+.btn { display: inline-block; padding: 16px 40px; background: #c9a84c; color: #0f1f3d; font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; border: none; margin: 8px; }
+.btn-out { background: transparent; border: 1px solid rgba(201,168,76,0.5); color: #c9a84c; }
+
+footer { background: #060e1c; padding: 60px 24px; text-align: center; border-top: 1px solid rgba(201,168,76,0.15); }
+.f-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; color: #f8f4ee; margin-bottom: 8px; }
+.f-tag { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: #c9a84c; margin-bottom: 32px; }
+.f-div { width: 40px; height: 1px; background: rgba(201,168,76,0.3); margin: 24px auto; }
+.f-mem { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-style: italic; color: rgba(248,244,238,0.4); line-height: 2; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="years">2006 &nbsp;—&nbsp; 2025</p>
+  <h1 class="name">Garl <span>Holck</span></h1>
+  <p class="foundation">Foundation</p>
+  <div class="divider"></div>
+  <p class="quote">"When they told him his chance of living was less than ten percent, he looked them in the eye and said — <strong>"I am that ten percent."</strong></p>
+  <p class="sub">He was right. The system failed him. We are building what should have saved him.</p>
+</div>
+
+<!-- HIS STORY -->
+<div class="story">
+  <div class="story-inner">
+    <p class="label">In Memoriam</p>
+    <h2 class="heading">He never <em>stopped</em> believing.</h2>
+    <p class="body-text">Garl Holck was 14 years old when he was diagnosed with cancer. He was 19 years old when he died. In the five years between those two moments, he did something most people never find the courage to do in an entire lifetime — he chose to believe.</p>
+    <p class="body-text">He believed in God. He believed in love. He believed that his doctor would never give up on him. When the odds were less than ten percent, Garl didn't flinch. He claimed that ten percent with everything he had.</p>
+    <div class="pull"><p>"Why did they give up on me?"</p></div>
+    <p class="body-text">Near the end, Garl looked at the people who loved him most and asked a question that no child should ever have to ask. The hospital protected itself. The system closed ranks. And his family was left with a grief no parent should carry — and a question that was never answered.</p>
+    <p class="body-text"><strong>This foundation exists because that is not acceptable.</strong> Because Garl deserved better. And because right now, tonight, there are other patients in other hospitals asking the same question — and no one is listening.</p>
+  </div>
+</div>
+
+<!-- THE PROBLEM -->
+<div class="dark">
+  <div class="dark-inner">
+    <p class="label">The Reality</p>
+    <h2 class="heading">The system is not built <em>for you.</em></h2>
+    <p class="body-text">Every monitoring system, every health record, every internal review in American healthcare is built by hospitals and owned by hospitals. When something goes wrong, the institution controls the narrative. The patient has no independent advocate, no tamperproof record, no way to prove what they experienced.</p>
+    <p class="body-text">Medical errors are the <strong style="color:#f8f4ee">third leading cause of death</strong> in the United States. Hundreds of thousands of families are left without answers every year. This has to change.</p>
+  </div>
+</div>
+
+<!-- PATIENTSHIELD -->
+<div style="background:#0d1a33; padding: 80px 24px;">
+  <div style="max-width:800px; margin:0 auto;">
+    <p class="label">Our Solution</p>
+    <h2 class="heading" style="color:#fdfaf5;">Introducing <em style="color:#c9a84c;">PatientShield.</em></h2>
+    <p class="body-text" style="color:rgba(248,244,238,0.75);">The first independent, tamperproof patient safety system designed entirely around the patient — not the institution.</p>
+    <div class="pillars">
+      <div class="pillar"><div class="p-num">01</div><div class="p-title">The Black Box</div><p class="p-body">An independent digital record of everything — medications, vitals, every decision made — stored outside the hospital's system. Owned by the patient. Impossible to alter or delete.</p></div>
+      <div class="pillar"><div class="p-num">02</div><div class="p-title">Family Portal</div><p class="p-body">A real-time window for a designated family member. The actual data in plain language. So no one can quietly change a chart after something goes wrong.</p></div>
+      <div class="pillar"><div class="p-num">03</div><div class="p-title">The Red Button</div><p class="p-body">One press. Alerts an independent patient advocate — not the nurse's station. Logged with a timestamp that cannot be erased. A permanent record that concern was raised.</p></div>
+      <div class="pillar"><div class="p-num">04</div><div class="p-title">Safe Voice</div><p class="p-body">An anonymous protected channel for nurses and doctors who know the truth but are afraid to speak. Their account preserved safely — beyond the reach of the institution.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- YOUR RIGHTS -->
+<div class="rights">
+  <div class="rights-inner">
+    <p class="label">Know This</p>
+    <h2 class="heading">You have rights.<br><em>Use them.</em></h2>
+    <p class="body-text">These are not suggestions. They are the law. Every patient has the right to walk up to any desk in any ER or doctor's office and demand to know — and understand — everything.</p>
+    <div class="right-item"><div class="check">✓</div><div><div class="right-title">The Right to Understand</div><p class="right-body">Doctors are legally required to explain your treatment in plain language you actually understand — not just inform you.</p></div></div>
+    <div class="right-item"><div class="check">✓</div><div><div class="right-title">The Right to Informed Consent</div><p class="right-body">Before any procedure, you must give informed voluntary permission. You have the right to know every risk, benefit, and alternative.</p></div></div>
+    <div class="right-item"><div class="check">✓</div><div><div class="right-title">The Right to Refuse</div><p class="right-body">You can say no. You can withdraw consent at any time, for any reason. Your body is yours. No one can override that.</p></div></div>
+    <div class="right-item"><div class="check">✓</div><div><div class="right-title">The Right to Your Records</div><p class="right-body">You are legally entitled to your complete medical records. They belong to you — not the hospital.</p></div></div>
+    <div class="right-item"><div class="check">✓</div><div><div class="right-title">The Right to Ask Why</div><p class="right-body">If something feels wrong you have the right to ask why — and to receive a real answer. Not a dismissal. An answer.</p></div></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-inner">
+    <h2>This is<br><em>for you.</em></h2>
+    <p>If you lost someone and were never told the full truth. If you are a nurse who witnessed something wrong. If you are a patient right now, scared and unsure. If you believe patients deserve better — this is for you.</p>
+    <button class="btn">Support This Mission</button>
+    <button class="btn btn-out">Share Your Story</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-name">The Garl Holck Foundation</div>
+  <div class="f-tag">Patient Rights · Patient Truth · Patient Protection</div>
+  <div class="f-div"></div>
+  <div class="f-mem">
+    In loving memory of Garl Holck · 2006 – 2025<br><br>
+    "I am that ten percent."
+  </div>
+</footer>
+
+</body>
+</html>
